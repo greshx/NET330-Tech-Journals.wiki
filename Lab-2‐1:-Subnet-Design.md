@@ -44,7 +44,99 @@ exit
 ~~~
 end
 copy running-config startup-config
+^^^you can also just do 'wr' which does the same thing
 ~~~
+- This should be done after making any configurations on any switch.
 
 ## Configure End User Devices
-- 
+- For each device: click it > Desktop tab > IP Configuration > enter Static IP, Subnet Mask, and Default Gateway.
+- Map each end device to the related switch (taking care to assign each FastEthernet port correctly).
+
+## Configure Trunking
+East-Core-Switch-01
+~~~
+enable
+configure terminal
+
+vlan 100
+ name FacStaff
+vlan 110
+ name Student
+vlan 130
+ name StuLab1
+vlan 140
+ name StuLab2
+
+interface FastEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 100,110
+
+interface FastEthernet0/2
+ switchport mode trunk
+ switchport trunk allowed vlan 100,110,130
+exit
+
+end
+wr
+~~~
+- Add the same vlans to the west-core switch and map the allowed ports the same way.
+
+Add a trunk to a switch:
+-
+~~~
+interface FastEthernet0/x
+ switchport mode trunk
+switchport trunk allowed vlan xxx,xxx,xxx
+exit
+~~~
+
+## Configure Edge Switch Trunks
+- Each edge switch just needs Fa0/1 set as a trunk carrying its own VLANs.
+Example (East-Edge-01):
+~~~
+enable
+configure terminal
+interface FastEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 100,110 > change these to the correct vlans for each switch
+exit
+end
+wr
+~~~
+- Connect all the edge switches to the core switches using copper cross-over cable (Take care to set all ports correctly)
+
+## Enable Routing
+On East-Core-Switch-01 only (since this is what the lab asks us to use for routing):
+~~~
+enable
+configure terminal
+
+ip routing
+
+interface vlan 100
+ ip address 10.9.15.1 255.255.255.0
+ no shutdown
+
+interface vlan 110
+ ip address 10.9.12.1 255.255.254.0
+ no shutdown
+
+interface vlan 130
+ ip address 10.9.16.129 255.255.255.192
+ no shutdown
+
+interface vlan 140
+ ip address 10.9.16.1 255.255.255.128
+ no shutdown
+exit
+
+end
+wr
+~~~
+
+## Configure Core Trunks
+Open interface GigabitEthernet0/1 on both core switches and assign them vlans using:
+~~~
+switchport mode trunk
+switchport trunk allowed vlan 100,110,130,140
+~~~
