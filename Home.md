@@ -15,4 +15,4 @@ This repository covers the relevant class labs for my SEC260 course at Champlain
 [Lab 4: Small Enterprise Lab Simulation](https://github.com/greshx/NET330-Tech-Journals/wiki/Lab-4:-Small-Enterprise-Lab-Simulation)
 
 ## Week 5 -  Small Enterprise Network
-[Lab 5: Small Enterprise-Class Lab](https://github.com/greshx/NET330-Tech-Journals/wiki/Lab-5:-Small-Enterprise%E2%80%90Class-Lab)
+[Lab 5: Small Enterprise-Class Lab](https://github.com/greshx/NET330-Tech-Journals/wiki/Lab-5:-Small-Enterprise-Network)
