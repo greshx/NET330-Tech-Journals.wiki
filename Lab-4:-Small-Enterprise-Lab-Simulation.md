@@ -1,6 +1,8 @@
 # Overview
 In this lab, I built a three-site enterprise network in Cisco Packet Tracer representing three hospital locations — West, Central, and East — each with a Clinic and an Admin VLAN. Each site's distribution layer used a multilayer switch (3560) to provide inter-VLAN routing between its two local VLANs, connected down to Layer 2 edge switches over 802.1Q trunks, with each site's PCs statically addressed on their respective VLAN. Since the lab's deliverable required a PC on one site to reach a PC on another, I also added routed backbone links between the three MLS switches (using the reserved VLAN 50 address space) with static routes so traffic could pass between hospital sites, and verified connectivity end-to-end with cross-site pings (e.g. West Admin PC to East Admin PC).
 
+<img width="852" height="626" alt="Screen Shot 2026-09-28 at 2 04 47 PM" src="https://github.com/user-attachments/assets/964c7745-021d-4dec-b122-f7b159a6bae1" />
+
 # Key Configuration Commands
 
 Command | Purpose
