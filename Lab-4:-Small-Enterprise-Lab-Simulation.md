@@ -1,7 +1,7 @@
-## Overview
+# Overview
 In this lab, I built a three-site enterprise network in Cisco Packet Tracer representing three hospital locations — West, Central, and East — each with a Clinic and an Admin VLAN. Each site's distribution layer used a multilayer switch (3560) to provide inter-VLAN routing between its two local VLANs, connected down to Layer 2 edge switches over 802.1Q trunks, with each site's PCs statically addressed on their respective VLAN. Since the lab's deliverable required a PC on one site to reach a PC on another, I also added routed backbone links between the three MLS switches (using the reserved VLAN 50 address space) with static routes so traffic could pass between hospital sites, and verified connectivity end-to-end with cross-site pings (e.g. West Admin PC to East Admin PC).
 
-## Key Configuration Commands
+# Key Configuration Commands
 
 Command | Purpose
 -- | --
@@ -17,5 +17,5 @@ Command | Purpose
 `copy running-config startup-config` (`wr`) | Saves the running configuration to NVRAM so it survives a reboot
 `show vlan brief` / `show interfaces trunk` / `show ip interface brief` / `show ip route` | Verification commands used throughout to confirm VLANs, trunk status, interface state, and routing table entries
 
-## Troubleshooting
+# Troubleshooting
 A cross-site ping (West Admin PC to East Admin PC, 192.168.31.10) failed with Destination host unreachable from 192.168.50.2 (central-mls's own backbone IP) meaning the packet reached central-mls but couldn't go any further toward east-mls. show ip interface brief and show ip route on central-mls showed why: FastEthernet0/4 (the link to east-mls) had no IP address assigned, and the static routes to 192.168.30.0/24 and 192.168.31.0/24 were missing entirely. I must have forgotten to assign them. To fix it I gave the port connecting Central to East an IP address and told Central to send East-bound traffic out through it.
