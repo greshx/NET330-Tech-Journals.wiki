@@ -49,7 +49,7 @@ In this lab I designed and built a small enterprise network (in Packet Tracer) f
 | Copper Straight-Through | Data-Center-Core | Fa0/2 | DHCP-Server | Fa0 |
 | Copper Straight-Through | Data-Center-Core | Fa0/3 | DNS-Server | Fa0 |
 | Copper Straight-Through | North-Wing-Edge | Fa0/1 | PC1 | Fa0 |
-| Copper Straight-Through | South-Wing-Edge | Fa0/1 | PC2 | Fa0 |
+| Copper Straight-Through | South-Wing-Edge | Fa0/1 | PC2 | Fa7 |
 
 ## Hospital Router (3650)
 ~~~
