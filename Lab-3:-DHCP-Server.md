@@ -1,4 +1,4 @@
-## Overview: 
+## Overview 
 In this lab, I added a DHCP server to the Management VLAN on the East-Core-Switch and created DHCP pools for each VLAN (FacStaff, Student, Lab1, Lab2). I configured IP helper addresses so DHCP requests from other VLANs could reach the server, then switched all client devices from static IPs to DHCP.
 
 ## How to Create Pools
