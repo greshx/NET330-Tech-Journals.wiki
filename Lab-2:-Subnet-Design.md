@@ -1,7 +1,9 @@
-## Overview
+# Overview
 
 Goal: To design a network for a school and build it in packet tracer.
 In this lab I created a addressing table for the network subnets without use of external tools for an example school network, and then used packet tracer to design and configure the network using a system of VLANs, trunk ports, and routers.
+
+# Network Build
 
 ## Addressing Table
 
@@ -16,7 +18,8 @@ VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address
 200 | StuWireless | 1024 | 10.9.0.0/21 | 255.255.248.0 | 10.9.0.1
 210 | FSWireless | 650 | 10.9.8.0/22 | 255.255.252.0 | 10.9.8.1
 
-# Network Build:
+## Network Design
+<img width="1150" height="501" alt="Screen Shot 2026-09-28 at 1 59 59 PM" src="https://github.com/user-attachments/assets/19373102-e92b-41e9-bc2c-7544568b960a" />
 
 ## Configure Edge Switches
 - Go to CLI tab on desired switch
