@@ -1,4 +1,4 @@
-## Welcome to the NET330-Tech-Journals wiki!
+## Welcome to my NET330-Tech-Journals wiki!
 
 This repository covers the relevant class labs for my SEC260 course at Champlain College
 
