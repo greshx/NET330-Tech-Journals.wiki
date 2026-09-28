@@ -241,3 +241,16 @@ wr
 ## PCs
 - Desktop tab > IP Configuration > select DHCP
   - Make sure both PCs are on different subnets
+
+## Deliverables
+<img width="320" height="249" alt="Screen Shot 2026-09-28 at 1 52 43 PM" src="https://github.com/user-attachments/assets/b7bbf430-7fa5-4d0d-833d-735d382c391a" />
+
+SUBMISSION: Screenshot of a PC with proper DHCP address (config page in PT)
+
+<img width="541" height="414" alt="Screen Shot 2026-09-28 at 1 53 32 PM" src="https://github.com/user-attachments/assets/75d81ed2-4b14-4dc5-bc21-25efeb520df3" />
+
+SUBMISSION: Screenshot of PC's on different subnets pinging one another
+
+<img width="469" height="294" alt="Screen Shot 2026-09-28 at 1 54 43 PM" src="https://github.com/user-attachments/assets/d46e5f58-a6e0-441f-b36e-e8c675c476d0" />
+
+SUBMISSION: Screenshot of successful DNS resolution
