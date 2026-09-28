@@ -220,6 +220,7 @@ wr
   - Gateway: 10.20.0.1
 
 - Services tab > DHCP: flip On, then create one pool per VLAN:
+
 | Pool name | Default Gateway | DNS Server | Start IP | Subnet Mask | Max Users |
 |---|---|---|---|---|---|
 | Clinic | 10.20.2.1 | 10.20.0.3 | 10.20.2.12 | 255.255.254.0 | 500 |
