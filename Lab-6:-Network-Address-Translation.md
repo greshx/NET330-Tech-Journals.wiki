@@ -43,8 +43,8 @@ For this lab,  we are going to configure the topology below so that the private 
 
 ## Useful PAT commands
 
-`ip nat inside` / `ip nat outside` marks which interface faces the private network and which faces the public one. NAT only translates traffic going between the two.
-`ip nat pool test 30.0.0.120 30.0.0.120 netmask 255.0.0.0` defines a pool named “test” containing a single public address (start and end are the same).
-`access-list 1 permit 192.168.0.0 0.0.0.255` defines which inside addresses are allowed to be translated (the whole 192.168.0.0/24 network; the wildcard mask is the inverse of the subnet mask).
-`ip nat inside source list 1 pool test overload` ties the ACL to the pool. overload is what makes it PAT, since many inside hosts share one public IP and the router tells them apart by unique port numbers.
-`show ip nat translations` shows the translation table, mapping each inside local address and port to the shared inside global address.
+- `ip nat inside` / `ip nat outside` marks which interface faces the private network and which faces the public one. NAT only translates traffic going between the two.
+- `ip nat pool test 30.0.0.120 30.0.0.120 netmask 255.0.0.0` defines a pool named “test” containing a single public address (start and end are the same).
+- `access-list 1 permit 192.168.0.0 0.0.0.255` defines which inside addresses are allowed to be translated (the whole 192.168.0.0/24 network; the wildcard mask is the inverse of the subnet mask).
+- `ip nat inside source list 1 pool test overload` ties the ACL to the pool. overload is what makes it PAT, since many inside hosts share one public IP and the router tells them apart by unique port numbers.
+- `show ip nat translations` shows the translation table, mapping each inside local address and port to the shared inside global address.
