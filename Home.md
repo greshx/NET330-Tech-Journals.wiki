@@ -14,5 +14,8 @@ This repository covers the relevant class labs for my SEC260 course at Champlain
 ## Week 4 - VLAN Routing
 [Lab 4: Small Enterprise Lab Simulation](https://github.com/greshx/NET330-Tech-Journals/wiki/Lab-4:-Small-Enterprise-Lab-Simulation)
 
-## Week 5 -  Small Enterprise Network
+## Week 5 -  Small Enterprise Network Design & Configuration
 [Lab 5: Small Enterprise-Class Lab](https://github.com/greshx/NET330-Tech-Journals/wiki/Lab-5:-Small-Enterprise-Network)
+
+## Week 6 - Network Address Translation
+[Lab 6: Network Address Translation](https://github.com/greshx/NET330-Tech-Journals/wiki/Lab-6:-Network-Address-Translation)
