@@ -19,3 +19,8 @@ This repository covers the relevant class labs for my SEC260 course at Champlain
 
 ## Week 6 - Network Address Translation
 [Lab 6: Network Address Translation](https://github.com/greshx/NET330-Tech-Journals/wiki/Lab-6:-Network-Address-Translation)
+
+## Week 7 - Midterm
+
+## Week 8 - OSPF
+[Lab 8: OSPF](https://github.com/greshx/NET330-Tech-Journals/wiki/Lab-8:-OSPF)
