@@ -5,7 +5,7 @@ OSPF (Open Shortest Path First) is a set of rules that lets routers inside a net
 
 Network Diagram:
 
-<img width="630" height="476" alt="image" src="https://github.com/user-attachments/assets/b186f6f4-7cd1-4964-bbe2-8aebba416d34" />
+<img width="689" height="555" alt="image" src="https://github.com/user-attachments/assets/d101e26d-188c-4586-b939-900808d4d60d" />
 
 # OSPF concepts
 OSPF (Open Shortest Path First) is a link-state routing protocol: each router tells its neighbors which networks it is directly connected to, and every router uses that shared information to build its own routing table automatically.
@@ -46,16 +46,14 @@ end
 wr
 ~~~
 
-## Lab Example
-
-DataCenter-Router3
+## Lab Example: DataCenter-Router3
 
 Three neighbors, so three interface blocks and three network lines.
 
 ~~~
 enable
 configure terminal
-hostname Miller-DataCenterRouter3
+hostname miller-datacenterrouter3
 interface GigabitEthernet0/2
  ip address 10.19.1.2 255.255.255.248
  no shutdown
@@ -72,5 +70,6 @@ router ospf 1
  network 10.19.1.0 0.0.0.7 area 0
  network 10.19.1.20 0.0.0.3 area 0
  network 10.19.1.32 0.0.0.3 area 0
- end
-write memory
+end
+wr
+~~~
