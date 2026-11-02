@@ -73,3 +73,34 @@ router ospf 1
 end
 wr
 ~~~
+
+# Setting up OSPF Authentication
+## DataCenter-Router3
+~~~
+enable
+configure terminal
+interface GigabitEthernet0/2
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 md5pass
+ exit
+interface GigabitEthernet0/0
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 md5pass
+ exit
+interface GigabitEthernet0/1
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 md5pass
+end
+wr
+~~~
+## Border-Router1 + East-Router2 + West-Router4
+All three routers are configured exactly the same way.
+~~~
+enable
+configure terminal
+interface GigabitEthernet0/0
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 md5pass
+end
+wr
+~~~
