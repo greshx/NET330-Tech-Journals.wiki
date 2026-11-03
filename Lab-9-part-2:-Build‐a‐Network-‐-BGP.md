@@ -227,5 +227,3 @@ BGP can take a minute or two to converge, so wait before assuming something is b
 | Redistribute OSPF into BGP | `redistribute ospf <id>` |
 | Check OSPF neighbors | `show ip ospf neighbor` |
 | Check BGP neighbors | `show ip bgp summary` |
-| Check routes | `show ip route` |
-| Save the config | `wr` |
