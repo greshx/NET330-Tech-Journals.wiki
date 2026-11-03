@@ -162,7 +162,7 @@ show ip route
 
 ---
 
-## Reference: How to Configure BGP
+## How to Configure BGP
 
 1. **Plan.** List every AS number and every link between routers, and note which networks each AS owns.
 2. **Configure the interfaces** on every router and `no shutdown` them. Ping each directly connected neighbor and don't continue until all of those pings work.
@@ -206,7 +206,7 @@ BGP can take a minute or two to converge, so wait before assuming something is b
 
 ---
 
-## Quick Command Reference
+## Command Reference
 
 | Task | Command |
 |---|---|
