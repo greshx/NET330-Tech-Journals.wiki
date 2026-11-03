@@ -152,8 +152,7 @@ router bgp 3033
 wr
 ```
 
-### Verification and results
-
+### Verification
 ```
 show ip bgp summary
 show ip bgp
