@@ -1,6 +1,8 @@
 # Overview
 
-This lab extended Challenge 1. The goal was to use BGP to connect Foster 202 Co. to a Partner network and a Customer network through two ISPs. Each company is its own autonomous system.
+This lab is an extension from Challenge 1.  The goal was to use BGP to extend network connectivity to a Partner Network and a Customer Network.
+
+<img width="940" height="547" alt="image" src="https://github.com/user-attachments/assets/247165fd-beb6-4676-9985-16393e2dbf16" />
 
 | Network | AS number |
 |---|---|
