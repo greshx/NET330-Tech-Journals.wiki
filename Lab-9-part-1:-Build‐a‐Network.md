@@ -15,6 +15,8 @@ What I did:
 4. Configured OSPF on the BTV router, the MTL router, and the multilayer switch.
 5. Pinged between the BTV-User, BTV-DC, and MTL laptops.
 
+<img width="977" height="530" alt="image" src="https://github.com/user-attachments/assets/58d525b7-cfc4-43a9-a270-3608004381e8" />
+
 ### Addressing
 
 | Device | Interface | IP address | Notes |
