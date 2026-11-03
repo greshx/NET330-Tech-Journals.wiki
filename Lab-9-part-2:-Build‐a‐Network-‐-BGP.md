@@ -18,8 +18,7 @@ What I did:
 1. Configured interfaces on the Vermont ISP, Pacific ISP, Partner, and Customer routers, and added Fa0/1 on the BTV router.
 2. Added a default route on BTV pointing to Vermont ISP and had BTV send that default into OSPF.
 3. Configured BGP on all five routers.
-4. Set static IPs on the Partner and Customer laptops.
-5. Verified the BGP sessions and routing tables and pinged end to end.
+4. Verified the BGP sessions and routing tables and pinged end to end.
 
 ### Addressing
 
@@ -35,11 +34,6 @@ What I did:
 | Customer | Se0/1/0 | 192.168.4.2/30 | Link to Pacific ISP |
 | Customer | Fa0/0 | 10.200.24.1/24 | Customer LAN |
 | BTV router | Fa0/1 | 192.168.2.2/30 | Link to Vermont ISP |
-
-| Laptop | IP | Gateway |
-|---|---|---|
-| Partner laptop | 10.15.6.2/24 | 10.15.6.1 |
-| Customer laptop | 10.200.24.2/24 | 10.200.24.1 |
 
 ### Configuration
 
