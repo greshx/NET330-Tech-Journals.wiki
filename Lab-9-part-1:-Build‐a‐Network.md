@@ -2,6 +2,8 @@
 
 The goal of this lab was to configure only the Foster 202 Co. network (AS 3033) so that every internal network can reach every other one. The ISPs and remote sites were left for part 2.
 
+<img width="977" height="530" alt="image" src="https://github.com/user-attachments/assets/58d525b7-cfc4-43a9-a270-3608004381e8" />
+
 The network has two sites:
 - **Burlington (BTV):** a router, plus a multilayer (layer 3) switch that hosts the Users and Data Center VLANs.
 - **Montreal (MTL):** a router and a layer 2 switch. The switch needs no configuration.
@@ -14,8 +16,6 @@ What I did:
 3. Turned on IP routing on the multilayer switch.
 4. Configured OSPF on the BTV router, the MTL router, and the multilayer switch.
 5. Pinged between the BTV-User, BTV-DC, and MTL laptops.
-
-<img width="977" height="530" alt="image" src="https://github.com/user-attachments/assets/58d525b7-cfc4-43a9-a270-3608004381e8" />
 
 ### Addressing
 
