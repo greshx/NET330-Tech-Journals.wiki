@@ -37,8 +37,6 @@ What I did:
 
 ### Configuration
 
-#### Interfaces
-
 **Vermont ISP**
 ```
 hostname Vermont-ISP
@@ -87,7 +85,7 @@ interface FastEthernet0/0
  no shutdown
 ```
 
-**BTV router (new interface)**
+**BTV router**
 ```
 interface FastEthernet0/1
  ip address 192.168.2.2 255.255.255.252
@@ -105,9 +103,8 @@ ip route 0.0.0.0 0.0.0.0 192.168.2.1
 router ospf 1
  default-information originate
 ```
-On the multilayer switch and the MTL router, `show ip route` should now show an `O*E2 0.0.0.0/0` default route.
 
-#### BGP
+### BGP
 
 **Vermont ISP (AS 1010)**
 ```
@@ -148,11 +145,11 @@ router bgp 3033
  neighbor 192.168.2.1 remote-as 1010
  redistribute ospf 1
 ```
-`redistribute ospf 1` is how the Foster 202 networks learned through OSPF get advertised into BGP. In my tables it also advertised BTV's directly connected 172.16.0.0/30 and 172.16.10.0/24, because OSPF runs on those interfaces.
+`redistribute ospf 1` is how the Foster 202 networks learned through OSPF get advertised into BGP.
 
 #### Save (all routers)
 ```
-copy running-config startup-config
+wr
 ```
 
 ### Verification and results
@@ -163,64 +160,9 @@ show ip bgp
 show ip route
 ```
 
-Final results:
-- Pacific ISP had `B` routes for Partner (10.15.6.0/24), Customer (10.200.24.0/24), and all the Foster 202 networks (172.16.x.x) via Vermont.
-- Vermont ISP had `B` routes for Partner and Customer via Pacific and for the Foster 202 networks via BTV.
-- BTV had `B` routes for 10.15.6.0/24, 10.200.24.0/24, 192.168.1.0/30, 192.168.3.0/30, and 192.168.4.0/30, plus its OSPF routes and the static default.
-- The Customer PC (10.200.24.2) pinged the Data Center station (172.16.6.2) successfully with TTL=123. That is 128 minus five routed hops (Customer, Pacific, Vermont, BTV, and the multilayer switch).
-
-### Screenshots
-
-Taken after BGP converged.
-
-**`show ip route` on Pacific ISP**
-
-![Pacific ISP show ip route](images/pacific-isp-ip-route.png)
-
-**`show ip route` on Vermont ISP**
-
-![Vermont ISP show ip route](images/vermont-isp-ip-route.png)
-
-**`show ip route` on BTV-Router**
-
-![BTV-Router show ip route](images/btv-router-ip-route.png)
-
-**Customer PC pinging the Data Center station**
-
-![Customer PC ping to 172.16.6.2](images/customer-pc-ping.png)
-
-### Troubleshooting log (what went wrong and how I fixed it)
-
-1. **Ping failed with "Destination host unreachable" coming from 10.200.24.1.** That reply came from the Customer router itself, which means the PC and gateway were fine and the router had no route to the destination.
-2. **`show ip bgp summary` on the Customer router said "local AS number 3033."** The BTV router's BGP config had been pasted onto the Customer router by mistake. Fix:
-   ```
-   no router bgp 3033
-   router bgp 5132
-    neighbor 192.168.4.1 remote-as 2054
-    network 10.200.24.0 mask 255.255.255.0
-   ```
-3. **The ping still failed.** Pacific ISP now had a session with the Customer router, but its BGP table had no 172.16.x.x routes. BTV's `show ip bgp summary` and `show running-config | section router bgp` both came back empty, so BTV had no BGP config at all. I added the BTV BGP block above.
-4. **After that, the ping worked.** I retook the route screenshots after BGP converged, because the earlier ones were taken before BTV was configured and did not match a working network.
-
-Lessons:
-- After pasting a config, check the `local AS number` in `show ip bgp summary` to make sure it went to the right router.
-- When a route is missing, work outward hop by hop: Customer, then Pacific, then Vermont, then BTV. Stop at the first device that looks wrong.
-- Take screenshots only after BGP has converged.
-
 ---
 
 ## Reference: How to Configure BGP
-
-### Key ideas
-
-- **BGP is the routing protocol used between autonomous systems (ASes).** Each AS has its own AS number. OSPF and similar protocols work inside one AS.
-- **eBGP** runs between routers in different ASes. Peers are normally directly connected, and the neighbor address is the other router's IP on the shared link. eBGP routes have an administrative distance of 20, which is why the tables show `[20/0]`. **iBGP** runs between routers in the same AS and has an administrative distance of 200. It was not needed in this lab because each AS has one router.
-- **Neighbors are configured by hand on both sides.** Each router needs a `neighbor` line pointing at the other, with the correct `remote-as`. If only one side is configured, the session never comes up.
-- **A `network` statement only advertises a prefix if that exact prefix and mask is already in the routing table.** Wrong mask or a down interface means the network silently isn't advertised.
-- **Redistribution** (`redistribute ospf 1`) injects routes from another protocol into BGP so they get advertised to the neighbors. I did not redistribute BGP back into OSPF. Instead, the edge router uses a default route plus `default-information originate` to tell the inside routers where to send outside traffic.
-- **A router can run only one BGP process.** To change the AS number, remove the old process with `no router bgp <old AS>` first.
-
-### Step-by-step
 
 1. **Plan.** List every AS number and every link between routers, and note which networks each AS owns.
 2. **Configure the interfaces** on every router and `no shutdown` them. Ping each directly connected neighbor and don't continue until all of those pings work.
@@ -262,16 +204,6 @@ router bgp <MY_AS>
 
 BGP can take a minute or two to converge, so wait before assuming something is broken.
 
-### Common problems
-
-| Symptom | Likely cause |
-|---|---|
-| Neighbor stuck in `Idle` or `Active` | Interface is down, wrong neighbor IP, wrong `remote-as`, or the other side isn't configured. Test with a ping to the neighbor. |
-| Session is up but a network is missing | The `network` mask doesn't match the route exactly, or the route isn't in the routing table yet. |
-| Wrong `local AS number` in the summary | Config pasted onto the wrong router. Remove it with `no router bgp <wrong AS>` and redo it. |
-| Inside hosts can't reach outside networks | Missing static default on the edge router, or missing `default-information originate` in OSPF. |
-| Outside networks can't reach inside | Missing `redistribute ospf` or `network` statements on the edge router, or the inside OSPF neighbors are down. |
-
 ---
 
 ## Quick Command Reference
@@ -296,4 +228,4 @@ BGP can take a minute or two to converge, so wait before assuming something is b
 | Check OSPF neighbors | `show ip ospf neighbor` |
 | Check BGP neighbors | `show ip bgp summary` |
 | Check routes | `show ip route` |
-| Save the config | `copy running-config startup-config` |
+| Save the config | `wr` |
