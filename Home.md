@@ -1,6 +1,6 @@
 ## Welcome to my NET330-Tech-Journals wiki!
 
-This repository covers the relevant class labs for my SEC260 course at Champlain College
+This repository covers the relevant class labs for my NET330 course at Champlain College
 
 ## Week 1 - Physical Hardware
 [Lab 1: Network Hardware](https://github.com/greshx/NET330-Tech-Journals/wiki/Lab-1:-Network-Hardware)
